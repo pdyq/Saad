@@ -1,5 +1,7 @@
 # KaiSalah
 
+<img src="icons/icon-1024.png" width="128" height="128" alt="KaiSalah logo">
+
 Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache, automatic prayer alarms, and optional adhan playback.
 
 > **Ethical disclosure:** KaiSalah is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
