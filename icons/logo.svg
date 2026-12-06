@@ -3,15 +3,19 @@
      width="1024"
      height="1024"
      viewBox="0 0 1024 1024">
-  <path d="M 156 920 L 156 380 Q 156 210 512 100 Q 868 210 868 380 L 868 920 Z" fill="#6219d6" />
-  <circle cx="512" cy="560" r="210"
-          fill="#ffffff" />
-  <line x1="512" y1="560" x2="408.077" y2="500"
-        stroke="#4a10a8" stroke-width="32"
-        stroke-linecap="round" />
-  <line x1="512" y1="560" x2="667.885" y2="470"
-        stroke="#4a10a8" stroke-width="26"
-        stroke-linecap="round" />
-  <circle cx="512" cy="560" r="26"
-          fill="#f59e0b" />
+  <g transform="translate(0 43)">
+    <path d="M 494 100 L 494 72 Q 494 56 512 48 Q 530 56 530 72 L 530 100 Z" fill="#f59e0b" />
+    <path d="M 156 890 L 156 380 Q 156 210 512 100 Q 868 210 868 380 L 868 890 Z" fill="#6219d6" />
+    <path d="M 204 842 L 204 400 Q 204 255 512 148 Q 820 255 820 400 L 820 842 Z" fill="#4a10a8" />
+    <circle cx="512" cy="560" r="210"
+            fill="#ffffff" />
+    <line x1="512" y1="560" x2="408.077" y2="500"
+          stroke="#4a10a8" stroke-width="32"
+          stroke-linecap="round" />
+    <line x1="512" y1="560" x2="667.885" y2="470"
+          stroke="#4a10a8" stroke-width="26"
+          stroke-linecap="round" />
+    <circle cx="512" cy="560" r="26"
+            fill="#f59e0b" />
+  </g>
 </svg>

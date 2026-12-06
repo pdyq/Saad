@@ -18,7 +18,7 @@ The design follows the KaiOS launcher icon guide:
 - Artwork kept inside the launcher safe area, following the 44–46px sizing guidance.
 - Opaque icon artwork with transparent margins, matching the existing KaiSalah/KaiMushaf launcher treatment.
 
-The motif is one solid mihrab arch carrying a large white 10:10 analog clock, with a single gold center hub. It has no border, fringe, tick marks, gradients, or shadows.
+The motif is a bright mihrab arch with a flat dark-purple recessed inner arch, carrying a large white 10:10 analog clock, a single gold center hub, and a small gold apex finial. It has no border, fringe, tick marks, gradients, ring, or shadows.
 
 ## Requirements
 
