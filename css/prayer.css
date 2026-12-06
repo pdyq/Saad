@@ -73,14 +73,4 @@
   color: var(--kai-text-muted);
 }
 
-/* Next prayer */
-.kai-prayer-list li.is-next {
-  background: var(--kai-highlight-bg);
-  box-shadow: inset 3px 0 0 var(--kai-accent);
-}
-
-.kai-prayer-list li.is-next .prayer-name,
-.kai-prayer-list li.is-next .prayer-time {
-  color: var(--kai-accent-strong);
-  font-weight: 700;
-}
+/* Next prayer: keep only the badge so it does not look like the current row. */
