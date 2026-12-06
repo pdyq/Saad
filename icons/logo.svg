@@ -3,44 +3,15 @@
      width="1024"
      height="1024"
      viewBox="0 0 1024 1024">
-  <!-- Prayer mat body -->
-  <path d="M 220 148 L 804 148 A 44 44 0 0 1 848 192 L 848 820 A 44 44 0 0 1 804 864 L 220 864 A 44 44 0 0 1 176 820 L 176 192 A 44 44 0 0 1 220 148 Z" fill="#6219d6" />
-
-  <!-- Flat inner field and gold border -->
-  <rect x="222" y="194" width="580" height="624"
-        rx="22" fill="#4a10a8" />
-  <rect x="202" y="174" width="620" height="664"
-        rx="30" fill="none" stroke="#f59e0b"
-        stroke-width="18" />
-
-  <!-- Mihrab arch -->
-  <path d="M 300 780 L 300 360 Q 300 250 512 226 Q 724 250 724 360 L 724 780" fill="none" stroke="#f59e0b"
-        stroke-width="20" stroke-linecap="round"
-        stroke-linejoin="round" />
-
-  <!-- Analog clock -->
-  <circle cx="512" cy="600" r="180"
-          fill="#ffffff" stroke="#f59e0b"
-          stroke-width="22" />
-  <line x1="512" y1="464" x2="512" y2="434" stroke="#4a10a8" stroke-width="20" stroke-linecap="round" />
-  <line x1="648" y1="600" x2="678" y2="600" stroke="#4a10a8" stroke-width="20" stroke-linecap="round" />
-  <line x1="512" y1="736" x2="512" y2="766" stroke="#4a10a8" stroke-width="20" stroke-linecap="round" />
-  <line x1="376" y1="600" x2="346" y2="600" stroke="#4a10a8" stroke-width="20" stroke-linecap="round" />
-  <line x1="512" y1="600" x2="432.326" y2="554"
-        stroke="#4a10a8" stroke-width="28"
+  <path d="M 156 920 L 156 380 Q 156 210 512 100 Q 868 210 868 380 L 868 920 Z" fill="#6219d6" />
+  <circle cx="512" cy="560" r="210"
+          fill="#ffffff" />
+  <line x1="512" y1="560" x2="408.077" y2="500"
+        stroke="#4a10a8" stroke-width="32"
         stroke-linecap="round" />
-  <line x1="512" y1="600" x2="626.315" y2="534"
-        stroke="#4a10a8" stroke-width="22"
+  <line x1="512" y1="560" x2="667.885" y2="470"
+        stroke="#4a10a8" stroke-width="26"
         stroke-linecap="round" />
-  <circle cx="512" cy="600" r="24"
+  <circle cx="512" cy="560" r="26"
           fill="#f59e0b" />
-
-  <!-- Fringe -->
-  <path d="M 202 854.0 L 822 854.0" fill="none" stroke="#f59e0b"
-        stroke-width="24" stroke-linecap="round" />
-  <rect x="279" y="858" width="34" height="40" rx="17" fill="#f59e0b" />
-  <rect x="387" y="858" width="34" height="40" rx="17" fill="#f59e0b" />
-  <rect x="495" y="858" width="34" height="40" rx="17" fill="#f59e0b" />
-  <rect x="603" y="858" width="34" height="40" rx="17" fill="#f59e0b" />
-  <rect x="711" y="858" width="34" height="40" rx="17" fill="#f59e0b" />
 </svg>
