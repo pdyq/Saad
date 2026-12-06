@@ -1,0 +1,43 @@
+{
+  "name": "KaiSalah",
+  "short_name": "KaiSalah",
+  "description": "Prayer times for KaiOS",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#6c27b3",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icon.png",
+      "sizes": "112x112",
+      "type": "image/png"
+    }
+  ],
+  "b2g_features": {
+    "version": "1.0.0",
+    "default_locale": "en-US",
+    "locales": {
+      "en-US": {
+        "name": "KaiSalah",
+        "subtitle": "Prayer Times",
+        "description": "Prayer times for KaiOS"
+      }
+    },
+    "developer": {
+      "name": "KaiSalah",
+      "url": "https://example.com"
+    },
+    "permissions": {
+      "alarms": {},
+      "attention": {},
+      "audio-channel-alarm": {},
+      "desktop-notification": {}
+    },
+    "messages": [
+      "alarm",
+      "boot",
+      "timechange"
+    ]
+  }
+}

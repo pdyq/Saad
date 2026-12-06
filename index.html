@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KaiSalah</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="vendor/kaios-ui/kaios-ui.css" />
+  <link rel="stylesheet" href="style.css?v=31" />
+</head>
+<body data-theme="light" data-accent="purple">
+  <div class="kai-app">
+    <!-- Setup / Settings Screen -->
+    <div id="settings-screen" class="screen" style="display: none;">
+      <header class="kai-header">
+        <div class="kai-header-title">Settings</div>
+      </header>
+      <div class="settings-content view">
+
+        <div id="group-city" class="setting-group setting-group--input kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <label for="city-input" class="kai-list-row-primary setting-label">Location</label>
+            <input type="text" id="city-input" class="setting-input" placeholder="e.g. Makkah">
+          </div>
+        </div>
+
+        <div id="group-calc" class="setting-group kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <label for="calc-method" class="kai-list-row-primary setting-label">Calculation</label>
+            <select id="calc-method" class="setting-select">
+              <option value="2">ISNA</option>
+              <option value="3">MWL</option>
+              <option value="1">Karachi</option>
+              <option value="4">Makkah</option>
+              <option value="5">Egypt</option>
+            </select>
+          </div>
+          <span class="kai-row-chevron" aria-hidden="true">&#8250;</span>
+        </div>
+
+        <div id="group-asr" class="setting-group kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <label for="asr-school" class="kai-list-row-primary setting-label">Asr timing</label>
+            <select id="asr-school" class="setting-select">
+              <option value="0">Standard</option>
+              <option value="1">Hanafi</option>
+            </select>
+          </div>
+          <span class="kai-row-chevron" aria-hidden="true">&#8250;</span>
+        </div>
+
+        <div id="group-notif" class="setting-group kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <label for="notif-select" class="kai-list-row-primary setting-label">Prayer notification</label>
+            <select id="notif-select" class="setting-select">
+              <option value="true">On</option>
+              <option value="false">Off</option>
+            </select>
+          </div>
+          <span class="kai-row-chevron" aria-hidden="true">&#8250;</span>
+        </div>
+
+        <div id="group-adhan" class="setting-group kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <label for="adhan-select" class="kai-list-row-primary setting-label">Adhan recording</label>
+            <select id="adhan-select" class="setting-select">
+              <option value="true">On</option>
+              <option value="false">Off</option>
+            </select>
+          </div>
+          <span class="kai-row-chevron" aria-hidden="true">&#8250;</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Main Prayer Time Screen -->
+    <div id="main-screen" class="screen" style="display: none;">
+      <header id="header" class="kai-header main-header">
+        <span class="date-arrow" aria-hidden="true">&#8249;</span>
+        <div class="kai-header-title main-header-title">
+          <span id="date-gregorian">--</span>
+        </div>
+        <span class="date-arrow" aria-hidden="true">&#8250;</span>
+      </header>
+      <div class="subheader-bar kai-separator">
+        <span id="date-hijri">--</span>
+      </div>
+      <main id="content" class="view">
+        <ul id="prayer-list" class="kai-prayer-list"></ul>
+      </main>
+    </div>
+
+    <!-- Native-style KaiOS Modal Dialog -->
+    <div id="kai-dialog-backdrop" class="kai-dialog-backdrop" hidden>
+      <div class="kai-dialog" role="alertdialog" aria-modal="true" aria-labelledby="kai-dialog-title">
+        <div id="kai-dialog-title" class="kai-dialog-title">KaiSalah</div>
+        <div class="kai-dialog-body">
+          <div id="kai-dialog-message" class="kai-dialog-primary"></div>
+        </div>
+      </div>
+    </div>
+
+    <footer id="softkey-bar" class="kai-softkey-bar">
+      <div class="kai-softkey-left" id="left"></div>
+      <div class="kai-softkey-center" id="center">SELECT</div>
+      <div class="kai-softkey-right" id="right"></div>
+    </footer>
+  </div>
+
+  <script src="app.js?v=31"></script>
+</body>
+</html>

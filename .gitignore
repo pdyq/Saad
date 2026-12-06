@@ -1,0 +1,11 @@
+.DS_Store
+dist/
+*.zip
+*.log
+__pycache__/
+*.pyc
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key

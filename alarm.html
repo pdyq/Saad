@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="purple">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Prayer Alert</title>
+  <link rel="icon" type="image/png" href="/icon.png">
+  <link rel="stylesheet" href="vendor/kaios-ui/kaios-ui.css" />
+  <link rel="stylesheet" href="style.css?v=31" />
+</head>
+<body data-theme="light" data-accent="purple">
+  <div class="kai-app">
+    <header class="kai-header">
+      <div class="kai-header-title">Prayer Time</div>
+    </header>
+
+    <main class="view alert-body">
+      <div class="alert-badge" aria-hidden="true">
+        <svg class="alert-icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+      </div>
+      <div id="alert-prayer" class="alert-prayer">Prayer</div>
+      <div id="alert-time" class="alert-time">--:--</div>
+      <div id="alert-subtitle" class="alert-subtitle">It is time for Prayer</div>
+    </main>
+
+    <footer class="kai-softkey-bar">
+      <span class="kai-softkey-left"></span>
+      <span class="kai-softkey-center">OK</span>
+      <span class="kai-softkey-right"></span>
+    </footer>
+  </div>
+
+  <script src="alarm.js?v=31"></script>
+</body>
+</html>
