@@ -21,7 +21,8 @@ Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache
 - `css/` — component styles: shell, chrome, prayer list, settings, alarm.
 - `js/` — classic IIFE modules with a central app orchestrator and focused controllers.
 - `assets/` — bundled adhan recording.
-- `icons/` — launcher icon.
+- `icons/` — generated KaiOS launcher assets.
+- `scripts/` — flat-2D icon generator and design notes.
 - `sw.js` — service worker at the root so its scope covers the app.
 - `vendor/kaios-ui/` — pinned `pdyq-kaios-ui` v1.1.0 submodule.
 
@@ -57,6 +58,16 @@ The JavaScript modules are loaded in dependency order by the two HTML entry poin
 - The bundled `assets/adhan.mp3` plays locally and does not require the network.
 
 This project is not affiliated with KaiOS Technologies or AlAdhan.
+
+## Design assets
+
+Launcher icons are generated from one flat-2D master SVG:
+
+```sh
+python3 scripts/generate_icons.py
+```
+
+Outputs `icons/logo.svg`, `icons/icon-56.png`, `icons/icon-112.png`, and `icons/icon-1024.png`. The 56×56 and 112×112 sizes follow the KaiOS launcher icon guide: flat 2D, solid fills, no gradients or textures, with the artwork kept inside the launcher safe area. See [`scripts/README.md`](scripts/README.md) for dependencies and platform notes.
 
 ## Development
 
