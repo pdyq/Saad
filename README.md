@@ -12,6 +12,7 @@ Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache
 - Gregorian and Hijri date display, with previous/next-day browsing.
 - Current, ending, and next prayer highlights, refreshed while the app is open.
 - Calculation method and Asr timing (Standard or Hanafi) selection.
+- Light and dark themes with nine accent colors: red, orange, yellow, green, aqua, blue, purple, pink, and monochrome. Theme changes preview immediately; Accent color opens a swatch picker, and Save persists both.
 - Automatic next-prayer alarm scheduling through the KaiOS alarm manager.
 - Optional 30-second adhan playback on the prayer alert page.
 - Prayer notification and adhan audio toggles.
@@ -31,6 +32,7 @@ Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache
 The JavaScript modules are loaded in dependency order by the two HTML entry points:
 
 - `js/storage.js` — settings and schedule persistence, IndexedDB mirror.
+- `js/theme.js` — light/dark theme and accent persistence and preview, applied before app boot.
 - `js/time-utils.js` — date keys, target dates, time parsing, Hijri formatting.
 - `js/prayer-state.js` — prayer ordering and current/ending/next state.
 - `js/prayer-api.js` — AlAdhan monthly fetch and cache refresh.
@@ -39,7 +41,7 @@ The JavaScript modules are loaded in dependency order by the two HTML entry poin
 - `js/softkeys.js` — softkey bar state.
 - `js/dialog-controller.js` — modal dialog state and keys.
 - `js/prayer-view.js` — prayer-list rendering and live highlight refresh.
-- `js/settings-controller.js` — settings navigation, focus, save, and cancel.
+- `js/settings-controller.js` — settings navigation, focus, accent picker, save, and cancel.
 - `js/app.js` — app orchestration, screen switching, and main-screen keys.
 - `js/alarm.js` — prayer alert page controller.
 
@@ -47,8 +49,9 @@ The JavaScript modules are loaded in dependency order by the two HTML entry poin
 
 | Screen | Controls |
 | --- | --- |
-| Prayer times | Left/Right previous/next day, Left `Today` when browsing, Center `Reload`, Right `Settings` |
-| Settings | Up/Down move, Center `Select`/`Done`, Left `Back` after setup, Right `Save` |
+| Prayer times | Left/Right previous/next day, Left `Today` when browsing, Center `Reload`, Right `Options` |
+| Options | Up/Down move, Center `Select`/`Done`, Left `Back` after setup, Right `Save` |
+| Accent color picker | Up/Down move between swatches, Center `Select`, Left `Back` |
 | Prayer alert | Center `OK` or Back dismisses the alert and stops audio |
 
 ## Network and offline behavior

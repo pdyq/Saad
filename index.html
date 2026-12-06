@@ -7,17 +7,18 @@
   <link rel="icon" type="image/png" href="/icons/icon-112.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="vendor/kaios-ui/kaios-ui.css" />
-  <link rel="stylesheet" href="css/base.css?v=32" />
-  <link rel="stylesheet" href="css/chrome.css?v=32" />
-  <link rel="stylesheet" href="css/prayer.css?v=32" />
-  <link rel="stylesheet" href="css/settings.css?v=32" />
+  <link rel="stylesheet" href="css/base.css?v=36" />
+  <link rel="stylesheet" href="css/chrome.css?v=36" />
+  <link rel="stylesheet" href="css/prayer.css?v=36" />
+  <link rel="stylesheet" href="css/settings.css?v=36" />
 </head>
 <body data-theme="light" data-accent="purple">
+  <script src="js/theme.js?v=36"></script>
   <div class="kai-app">
-    <!-- Setup / Settings Screen -->
+    <!-- Setup / Options Screen -->
     <div id="settings-screen" class="screen" style="display: none;">
       <header class="kai-header">
-        <div class="kai-header-title">Settings</div>
+        <div class="kai-header-title">Options</div>
       </header>
       <div class="settings-content view">
 
@@ -26,6 +27,37 @@
             <label for="city-input" class="kai-list-row-primary setting-label">Location</label>
             <input type="text" id="city-input" class="setting-input" placeholder="e.g. Makkah">
           </div>
+        </div>
+
+        <div id="group-theme" class="setting-group kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <label for="theme-select" class="kai-list-row-primary setting-label">Theme</label>
+            <select id="theme-select" class="setting-select">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <span class="kai-row-chevron" aria-hidden="true">&#8250;</span>
+        </div>
+
+        <div id="group-accent" class="setting-group kai-list-row nav-item-settings">
+          <div class="kai-list-row-text setting-main">
+            <span class="kai-list-row-primary setting-label">Accent color</span>
+            <span id="accent-value" class="setting-select setting-value">Purple</span>
+            <select id="accent-select" class="accent-select-native" tabindex="-1" aria-hidden="true">
+              <option value="red">Red</option>
+              <option value="orange">Orange</option>
+              <option value="yellow">Yellow</option>
+              <option value="green">Green</option>
+              <option value="aqua">Aqua</option>
+              <option value="blue">Blue</option>
+              <option value="purple">Purple</option>
+              <option value="pink">Pink</option>
+              <option value="monochrome">Monochrome</option>
+            </select>
+          </div>
+          <span id="accent-swatch" class="kai-accent-swatch" data-swatch="purple" aria-hidden="true"></span>
+          <span class="kai-row-chevron" aria-hidden="true">&#8250;</span>
         </div>
 
         <div id="group-calc" class="setting-group kai-list-row nav-item-settings">
@@ -76,6 +108,59 @@
         </div>
 
       </div>
+
+      <div id="accent-picker" class="accent-picker-panel" role="dialog" aria-modal="true" aria-labelledby="accent-picker-title" hidden>
+        <header class="kai-header">
+          <div id="accent-picker-title" class="kai-header-title">Accent Color</div>
+        </header>
+        <div id="accent-picker-list" class="settings-content view" role="listbox" aria-label="Accent color">
+          <div class="accent-option kai-list-row" data-accent="red" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="red" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Red</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="orange" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="orange" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Orange</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="yellow" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="yellow" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Yellow</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="green" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="green" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Green</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="aqua" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="aqua" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Aqua</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="blue" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="blue" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Blue</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="purple" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="purple" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Purple</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="pink" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="pink" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Pink</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+          <div class="accent-option kai-list-row" data-accent="monochrome" role="option" aria-selected="false">
+            <span class="kai-accent-swatch" data-swatch="monochrome" aria-hidden="true"></span>
+            <span class="kai-list-row-primary">Monochrome</span>
+            <span class="kai-radio-btn" aria-hidden="true"><span class="kai-radio-dot"></span></span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- Main Prayer Time Screen -->
@@ -112,16 +197,16 @@
     </footer>
   </div>
 
-  <script src="js/storage.js?v=32"></script>
-  <script src="js/time-utils.js?v=32"></script>
-  <script src="js/prayer-state.js?v=32"></script>
-  <script src="js/prayer-api.js?v=32"></script>
-  <script src="js/service-worker.js?v=32"></script>
-  <script src="js/alarm-scheduler.js?v=32"></script>
-  <script src="js/softkeys.js?v=32"></script>
-  <script src="js/dialog-controller.js?v=32"></script>
-  <script src="js/prayer-view.js?v=32"></script>
-  <script src="js/settings-controller.js?v=32"></script>
-  <script src="js/app.js?v=32"></script>
+  <script src="js/storage.js?v=36"></script>
+  <script src="js/time-utils.js?v=36"></script>
+  <script src="js/prayer-state.js?v=36"></script>
+  <script src="js/prayer-api.js?v=36"></script>
+  <script src="js/service-worker.js?v=36"></script>
+  <script src="js/alarm-scheduler.js?v=36"></script>
+  <script src="js/softkeys.js?v=36"></script>
+  <script src="js/dialog-controller.js?v=36"></script>
+  <script src="js/prayer-view.js?v=36"></script>
+  <script src="js/settings-controller.js?v=36"></script>
+  <script src="js/app.js?v=36"></script>
 </body>
 </html>

@@ -13,11 +13,11 @@
 .setting-main {
   flex: 1 1 auto;
   min-width: 0;
-  gap: 1px;
+  gap: 2px;
 }
 
 .setting-label {
-  line-height: 1.35;
+  line-height: 1.24;
   overflow: visible;
   text-overflow: clip;
 }
@@ -27,7 +27,8 @@
   -moz-appearance: none;
   appearance: none;
   width: 100%;
-  height: 20px;
+  height: auto;
+  min-height: 18px;
   margin: 0;
   padding: 0;
   border: none;
@@ -38,7 +39,7 @@
   font-family: inherit;
   font-size: var(--kai-font-secondary);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.3;
   text-overflow: ellipsis;
 }
 
@@ -48,7 +49,6 @@
   appearance: none;
   width: 100%;
   height: 28px;
-  margin-top: 2px;
   padding: 0 7px;
   border: 1px solid var(--kai-border);
   border-radius: 2px;
@@ -70,15 +70,17 @@
 }
 
 .setting-group:not(.setting-group--input) {
-  flex: 0 0 56px;
-  height: 56px;
-  min-height: 56px;
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 52px;
+  padding: 8px 10px;
 }
 
 .setting-group--input {
-  flex: 0 0 68px;
-  height: 68px;
+  flex: 0 0 auto;
+  height: auto;
   min-height: 68px;
+  padding: 8px 10px;
 }
 
 .setting-group.is-focused .setting-select {
@@ -98,4 +100,52 @@
 .setting-input:focus {
   border-color: var(--kai-accent);
   box-shadow: inset 0 0 0 1px var(--kai-accent);
+}
+
+#settings-screen {
+  position: relative;
+}
+
+.setting-value {
+  display: block;
+}
+
+.accent-select-native {
+  display: none;
+}
+
+.accent-picker-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--kai-bg);
+}
+
+.accent-picker-panel[hidden] {
+  display: none;
+}
+
+.accent-picker-list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#accent-picker .accent-option {
+  flex: 0 0 auto;
+  height: auto;
+  min-height: 52px;
+  padding: 8px 10px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.accent-option .kai-list-row-primary {
+  flex: 1 1 auto;
+}
+
+.accent-option .kai-accent-swatch {
+  margin-right: 0;
 }

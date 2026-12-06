@@ -46,7 +46,7 @@
       }
 
       if (screenName === "main") {
-        this.softkeys.set(this.dateOffset !== 0 ? "Today" : "", "RELOAD", "Settings");
+        this.softkeys.set(this.dateOffset !== 0 ? "Today" : "", "RELOAD", "Options");
       } else {
         this.settings.show();
       }
