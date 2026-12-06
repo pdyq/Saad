@@ -9,7 +9,7 @@
   "background_color": "#ffffff",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "/icons/icon-112.png",
       "sizes": "112x112",
       "type": "image/png"
     }

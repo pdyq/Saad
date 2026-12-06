@@ -16,6 +16,30 @@ Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache
 - Two-month schedule cache in `localStorage` and IndexedDB so alarms survive restarts.
 - Service-worker recovery for `alarm`, `boot`, and `timechange` system messages.
 
+## Structure
+
+- `css/` — component styles: shell, chrome, prayer list, settings, alarm.
+- `js/` — classic IIFE modules with a central app orchestrator and focused controllers.
+- `assets/` — bundled adhan recording.
+- `icons/` — launcher icon.
+- `sw.js` — service worker at the root so its scope covers the app.
+- `vendor/kaios-ui/` — pinned `pdyq-kaios-ui` v1.1.0 submodule.
+
+The JavaScript modules are loaded in dependency order by the two HTML entry points:
+
+- `js/storage.js` — settings and schedule persistence, IndexedDB mirror.
+- `js/time-utils.js` — date keys, target dates, time parsing, Hijri formatting.
+- `js/prayer-state.js` — prayer ordering and current/ending/next state.
+- `js/prayer-api.js` — AlAdhan monthly fetch and cache refresh.
+- `js/service-worker.js` — registration and system-message subscriptions.
+- `js/alarm-scheduler.js` — next-alarm scheduling and test alarms.
+- `js/softkeys.js` — softkey bar state.
+- `js/dialog-controller.js` — modal dialog state and keys.
+- `js/prayer-view.js` — prayer-list rendering and live highlight refresh.
+- `js/settings-controller.js` — settings navigation, focus, save, and cancel.
+- `js/app.js` — app orchestration, screen switching, and main-screen keys.
+- `js/alarm.js` — prayer alert page controller.
+
 ## Controls
 
 | Screen | Controls |
@@ -30,7 +54,7 @@ Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache
 - The app caches the current and next month in `localStorage` and mirrors the schedule to IndexedDB.
 - Alarms for the next seven days can be scheduled from cached times without a network request.
 - The service worker does not cache app files; normal browser HTTP caching applies.
-- The bundled `adhan.mp3` plays locally and does not require the network.
+- The bundled `assets/adhan.mp3` plays locally and does not require the network.
 
 This project is not affiliated with KaiOS Technologies or AlAdhan.
 
@@ -44,20 +68,14 @@ cd KaiSalah
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000/index.html` at a 240×320 viewport. The app is plain HTML, CSS, and JavaScript with no framework or build step.
+Open `http://localhost:8000/index.html` at a 240×320 viewport. The app runs directly from the repository; no build step is required.
 
-To produce a ZIP with app files at the archive root:
-
-```sh
-python3 build.py
-```
-
-The archive is written outside the repository (by default `../kaisalah.zip`). Keep generated ZIPs and signing material out of version control.
+Packaging and signing scripts are kept outside version control. The release ZIP is the supported package.
 
 ## Credits and license
 
 - UI kit: [`pdyq-kaios-ui`](https://github.com/pdyq/pdyq-kaios-ui) (MIT), pinned at v1.1.0.
 - Prayer times: [AlAdhan API](https://aladhan.com/prayer-times-api).
-- Adhan audio: bundled `adhan.mp3`; its source and redistribution terms are not declared in this repository.
+- Adhan audio: bundled `assets/adhan.mp3`; its source and redistribution terms are not declared in this repository.
 - See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for third-party terms.
 - App source: [`LICENSE`](LICENSE) (MIT).

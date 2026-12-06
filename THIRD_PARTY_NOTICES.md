@@ -11,7 +11,7 @@ KaiSalah is an independent prayer-times app. The MIT license in `LICENSE` applie
 
 ## Adhan audio
 
-- `adhan.mp3` is bundled with the app.
+- `assets/adhan.mp3` is bundled with the app.
 - The recording's source, attribution, and redistribution terms are not declared in this repository. The audio is not relicensed by KaiSalah's MIT license.
 - Verify the recording's source and permissions before redistributing a modified package or publishing the app publicly.
 

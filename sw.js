@@ -117,7 +117,7 @@ self.addEventListener("systemmessage", (event) => {
         ? self.registration
             .showNotification(`${prayerName} ${prayerTime}`.trim(), {
               body: `It is time for ${prayerName}`,
-              icon: "/icon.png",
+              icon: "/icons/icon-112.png",
               tag: "kaisalah-prayer",
               data: { url: alarmUrl }
             })

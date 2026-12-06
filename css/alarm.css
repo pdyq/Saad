@@ -1,0 +1,59 @@
+/* KaiSalah — prayer alert view. */
+
+.alert-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+  overflow: hidden;
+  background: var(--kai-bg);
+}
+
+.alert-badge {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--kai-accent-tint);
+  color: var(--kai-accent-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: kai-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes kai-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--kai-accent-tint);
+  }
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+.alert-prayer {
+  margin-bottom: 4px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--kai-accent-strong);
+}
+
+.alert-time {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--kai-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.alert-subtitle {
+  font-size: var(--kai-font-secondary);
+  font-weight: 400;
+  color: var(--kai-text-muted);
+}

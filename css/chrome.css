@@ -1,0 +1,39 @@
+/* KaiSalah — app-specific header and date chrome. */
+
+.main-header {
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.main-header-title {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.date-arrow {
+  flex: 0 0 auto;
+  width: 14px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--kai-text-muted);
+}
+
+#date-gregorian {
+  max-width: 100%;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.subheader-bar {
+  justify-content: center;
+}
+
+#date-hijri {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
