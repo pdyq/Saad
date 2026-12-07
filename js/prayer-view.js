@@ -1,10 +1,10 @@
 (function (global) {
   "use strict";
 
-  class KaiSalahPrayerView {
+  class SaadPrayerView {
     constructor(app) {
       this.app = app;
-      this.storage = global.KaiSalahStorage;
+      this.storage = global.SaadStorage;
       this.elPrayerList = document.getElementById("prayer-list");
       this.elDateGregorian = document.getElementById("date-gregorian");
       this.elDateHijri = document.getElementById("date-hijri");
@@ -21,7 +21,7 @@
       this.lastClockDateKey = "";
       this.lastHighlightSignature = "";
 
-      global.KaiSalahPrayerState.PRAYERS.forEach((prayer) => {
+      global.SaadPrayerState.PRAYERS.forEach((prayer) => {
         const li = document.createElement("li");
         li.className = "kai-list-row is-compact";
         li.innerHTML = `<div class="kai-list-row-text"><div class="prayer-name-wrap"><span class="kai-list-row-primary prayer-name">${prayer}</span></div></div><strong class="kai-list-row-primary prayer-time">--:--</strong>`;
@@ -34,13 +34,13 @@
 
       this.elPrayerList.innerHTML = "";
       this.lastRenderedDayData = dayData;
-      this.lastClockDateKey = global.KaiSalahTime.formatDateKey(new Date());
+      this.lastClockDateKey = global.SaadTime.formatDateKey(new Date());
 
       const timings = dayData.timings;
       const date = dayData.date;
-      const cleanHijriMonth = global.KaiSalahTime.cleanHijriMonth(date.hijri.month.en);
+      const cleanHijriMonth = global.SaadTime.cleanHijriMonth(date.hijri.month.en);
       const hijriDay = Number(date.hijri.day) || date.hijri.day;
-      const offset = global.KaiSalahPrayerState.getDateOffsetText(dateOffset);
+      const offset = global.SaadPrayerState.getDateOffsetText(dateOffset);
 
       if (this.elDateGregorian) {
         this.elDateGregorian.innerText = date.readable + offset.offsetText;
@@ -49,14 +49,14 @@
         this.elDateHijri.innerText = `${hijriDay} ${cleanHijriMonth} ${date.hijri.year}${offset.estimateText}`;
       }
 
-      const state = global.KaiSalahPrayerState.getPrayerHighlightState(
+      const state = global.SaadPrayerState.getPrayerHighlightState(
         this.storage.getCachedSchedule(),
         dayData,
         dateOffset
       );
-      this.lastHighlightSignature = global.KaiSalahPrayerState.getStateSignature(state);
+      this.lastHighlightSignature = global.SaadPrayerState.getStateSignature(state);
 
-      global.KaiSalahPrayerState.PRAYERS.forEach((prayer) => {
+      global.SaadPrayerState.PRAYERS.forEach((prayer) => {
         const li = document.createElement("li");
         li.className = "kai-list-row is-compact";
         let badge = "";
@@ -80,18 +80,18 @@
     refreshLiveHighlights() {
       if (this.app.currentScreen !== "main" || !this.lastRenderedDayData) return;
 
-      const todayKey = global.KaiSalahTime.formatDateKey(new Date());
+      const todayKey = global.SaadTime.formatDateKey(new Date());
       if (todayKey !== this.lastClockDateKey) {
         this.app.loadData(false);
         return;
       }
 
-      const state = global.KaiSalahPrayerState.getPrayerHighlightState(
+      const state = global.SaadPrayerState.getPrayerHighlightState(
         this.storage.getCachedSchedule(),
         this.lastRenderedDayData,
         this.app.dateOffset
       );
-      const signature = global.KaiSalahPrayerState.getStateSignature(state);
+      const signature = global.SaadPrayerState.getStateSignature(state);
       if (signature !== this.lastHighlightSignature) {
         this.render(this.lastRenderedDayData, this.app.dateOffset);
       }
@@ -108,5 +108,5 @@
     }
   }
 
-  global.KaiSalahPrayerView = KaiSalahPrayerView;
+  global.SaadPrayerView = SaadPrayerView;
 })(window);

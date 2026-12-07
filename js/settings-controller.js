@@ -1,10 +1,10 @@
 (function (global) {
   "use strict";
 
-  class KaiSalahSettingsController {
+  class SaadSettingsController {
     constructor(app) {
       this.app = app;
-      this.storage = global.KaiSalahStorage;
+      this.storage = global.SaadStorage;
       this.navItems = [];
       this.currentIndex = 0;
 
@@ -91,12 +91,12 @@
       if (this.elAdhanSelect) {
         this.elAdhanSelect.value = this.storage.getAdhanEnabled() ? "true" : "false";
       }
-      if (global.KaiSalahTheme) {
+      if (global.SaadTheme) {
         if (this.elThemeSelect) {
-          this.elThemeSelect.value = global.KaiSalahTheme.getTheme();
+          this.elThemeSelect.value = global.SaadTheme.getTheme();
         }
         if (this.elAccentSelect) {
-          this.elAccentSelect.value = global.KaiSalahTheme.getAccent();
+          this.elAccentSelect.value = global.SaadTheme.getAccent();
         }
       }
       this.updateAccentSwatch();
@@ -115,8 +115,8 @@
     }
 
     applyPreview() {
-      if (!global.KaiSalahTheme) return;
-      global.KaiSalahTheme.preview(
+      if (!global.SaadTheme) return;
+      global.SaadTheme.preview(
         this.elThemeSelect ? this.elThemeSelect.value : "light",
         this.elAccentSelect ? this.elAccentSelect.value : "purple"
       );
@@ -276,9 +276,9 @@
       this.storage.setNotifEnabled(notifEnabled);
       this.storage.setAdhanEnabled(adhanEnabled);
 
-      if (global.KaiSalahTheme) {
-        global.KaiSalahTheme.setTheme(theme);
-        global.KaiSalahTheme.setAccent(accent);
+      if (global.SaadTheme) {
+        global.SaadTheme.setTheme(theme);
+        global.SaadTheme.setAccent(accent);
       }
 
       this.storage.syncToIndexedDB(
@@ -366,5 +366,5 @@
     }
   }
 
-  global.KaiSalahSettingsController = KaiSalahSettingsController;
+  global.SaadSettingsController = SaadSettingsController;
 })(window);

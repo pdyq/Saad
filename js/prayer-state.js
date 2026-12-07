@@ -28,25 +28,25 @@
       return emptyState();
     }
 
-    const todayKey = global.KaiSalahTime.formatDateKey(current);
+    const todayKey = global.SaadTime.formatDateKey(current);
     const todayData = cache[todayKey] || (dateOffset === 0 ? currentDayData : null);
     if (!todayData || !todayData.timings) {
       return emptyState();
     }
 
     const timings = todayData.timings;
-    const fajr = global.KaiSalahTime.parseMinutes(timings.Fajr);
-    const sunrise = global.KaiSalahTime.parseMinutes(timings.Sunrise);
-    const dhuhr = global.KaiSalahTime.parseMinutes(timings.Dhuhr);
-    const asr = global.KaiSalahTime.parseMinutes(timings.Asr);
-    const maghrib = global.KaiSalahTime.parseMinutes(timings.Maghrib);
-    const isha = global.KaiSalahTime.parseMinutes(timings.Isha);
+    const fajr = global.SaadTime.parseMinutes(timings.Fajr);
+    const sunrise = global.SaadTime.parseMinutes(timings.Sunrise);
+    const dhuhr = global.SaadTime.parseMinutes(timings.Dhuhr);
+    const asr = global.SaadTime.parseMinutes(timings.Asr);
+    const maghrib = global.SaadTime.parseMinutes(timings.Maghrib);
+    const isha = global.SaadTime.parseMinutes(timings.Isha);
 
     if ([fajr, sunrise, dhuhr, asr, maghrib, isha].some((value) => value === null)) {
       return emptyState();
     }
 
-    const nowMinutes = global.KaiSalahTime.getNowMinutes(current);
+    const nowMinutes = global.SaadTime.getNowMinutes(current);
 
     if (nowMinutes < fajr) {
       if (dateOffset === -1) return { current: "Isha", next: null, ending: null };
@@ -93,7 +93,7 @@
     return `${state.current || ""}|${state.ending || ""}|${state.next || ""}`;
   }
 
-  const KaiSalahPrayerState = {
+  const SaadPrayerState = {
     PRAYERS,
     ALARM_PRAYERS,
     getPrayerHighlightState,
@@ -101,5 +101,5 @@
     getStateSignature
   };
 
-  global.KaiSalahPrayerState = KaiSalahPrayerState;
+  global.SaadPrayerState = SaadPrayerState;
 })(window);

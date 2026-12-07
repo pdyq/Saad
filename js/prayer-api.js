@@ -29,7 +29,7 @@
 
       combined.forEach((dayObj) => {
         const cleanTimings = {};
-        global.KaiSalahPrayerState.PRAYERS.forEach((prayer) => {
+        global.SaadPrayerState.PRAYERS.forEach((prayer) => {
           cleanTimings[prayer] = (dayObj.timings[prayer] || "").split(" ")[0];
         });
         cache[dayObj.date.gregorian.date] = {
@@ -41,14 +41,14 @@
         };
       });
 
-      global.KaiSalahStorage.setCachedSchedule(cache);
-      global.KaiSalahStorage.syncToIndexedDB(
+      global.SaadStorage.setCachedSchedule(cache);
+      global.SaadStorage.syncToIndexedDB(
         cache,
-        global.KaiSalahStorage.getNotifEnabled()
+        global.SaadStorage.getNotifEnabled()
       );
       return cache;
     });
   }
 
-  global.KaiSalahApi = { fetchMonthlyCache };
+  global.SaadApi = { fetchMonthlyCache };
 })(window);

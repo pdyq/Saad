@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  const KaiSalahTime = {
+  const SaadTime = {
     formatDateKey(dateObj) {
       const dd = String(dateObj.getDate()).padStart(2, "0");
       const mm = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -40,5 +40,5 @@
     }
   };
 
-  global.KaiSalahTime = KaiSalahTime;
+  global.SaadTime = SaadTime;
 })(window);

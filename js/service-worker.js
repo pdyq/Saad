@@ -22,7 +22,7 @@
     }
   }
 
-  global.KaiSalahServiceWorker = {
+  global.SaadServiceWorker = {
     ensureSystemMessageSubscriptions,
     requestNotificationPermission
   };

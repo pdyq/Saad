@@ -1,10 +1,10 @@
-# KaiSalah
+# Saad
 
-<img src="icons/icon-1024.png" width="128" height="128" alt="KaiSalah logo">
+<img src="icons/logo.png" width="128" height="128" alt="Saad logo">
 
 Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache, automatic prayer alarms, and optional adhan playback.
 
-> **Ethical disclosure:** KaiSalah is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
+> **Ethical disclosure:** Saad is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
 
 ## Features
 
@@ -66,21 +66,21 @@ This project is not affiliated with KaiOS Technologies or AlAdhan.
 
 ## Design assets
 
-Launcher icons are generated from one flat-2D master SVG:
+Launcher icons are generated from the supplied flat master PNG at `icons/logo.png`:
 
 ```sh
 python3 scripts/generate_icons.py
 ```
 
-Outputs `icons/logo.svg`, `icons/icon-56.png`, `icons/icon-112.png`, and `icons/icon-1024.png`. The 56×56 and 112×112 sizes follow the KaiOS launcher icon guide: flat 2D, solid fills, no gradients or textures, with the artwork kept inside the launcher safe area. See [`scripts/README.md`](scripts/README.md) for dependencies and platform notes.
+Outputs `icons/icon-56.png` and `icons/icon-112.png`. The 56×56 and 112×112 sizes follow the KaiOS launcher icon guide: flat 2D, solid fills, no gradients or textures, with the artwork kept inside the launcher safe area. See [`scripts/README.md`](scripts/README.md) for dependencies and platform notes.
 
 ## Development
 
 The UI kit is a git submodule pinned to `pdyq-kaios-ui` v1.1.0. Clone with submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/pdyq/KaiSalah.git
-cd KaiSalah
+git clone --recurse-submodules https://github.com/pdyq/KaiSalah.git Saad
+cd Saad
 python3 -m http.server 8000
 ```
 

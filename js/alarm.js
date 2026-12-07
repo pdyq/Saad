@@ -1,13 +1,13 @@
 (function (global) {
   "use strict";
 
-  class KaiSalahAlarmPage {
+  class SaadAlarmPage {
     constructor() {
       const params = new URLSearchParams(global.location.search);
       this.prayerName = params.get("prayer") || "";
       this.prayerTime = params.get("time") || "";
-      this.storage = global.KaiSalahStorage;
-      this.scheduler = global.KaiSalahAlarmScheduler;
+      this.storage = global.SaadStorage;
+      this.scheduler = global.SaadAlarmScheduler;
       this.adhanAudio = null;
       this.stopTimer = null;
 
@@ -56,10 +56,10 @@
       try {
         const cache = this.storage.getCachedSchedule();
         const now = new Date();
-        const todayData = cache[global.KaiSalahTime.formatDateKey(now)];
+        const todayData = cache[global.SaadTime.formatDateKey(now)];
 
         if (todayData && todayData.timings) {
-          for (const prayer of global.KaiSalahPrayerState.ALARM_PRAYERS) {
+          for (const prayer of global.SaadPrayerState.ALARM_PRAYERS) {
             const rawTime = todayData.timings[prayer];
             if (!rawTime) continue;
 
@@ -101,13 +101,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     try {
-      const page = new KaiSalahAlarmPage();
-      global.kaiSalahAlarmPage = page;
+      const page = new SaadAlarmPage();
+      global.saadAlarmPage = page;
       page.init();
     } catch (err) {
-      console.error("[KaiSalah] Alarm page launch failed:", err);
+      console.error("[Saad] Alarm page launch failed:", err);
     }
   });
 
-  global.KaiSalahAlarmPage = KaiSalahAlarmPage;
+  global.SaadAlarmPage = SaadAlarmPage;
 })(window);

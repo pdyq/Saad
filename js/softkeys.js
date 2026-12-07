@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  class KaiSalahSoftkeys {
+  class SaadSoftkeys {
     constructor() {
       this.elLeft = document.getElementById("left");
       this.elCenter = document.getElementById("center");
@@ -27,5 +27,5 @@
     }
   }
 
-  global.KaiSalahSoftkeys = KaiSalahSoftkeys;
+  global.SaadSoftkeys = SaadSoftkeys;
 })(window);

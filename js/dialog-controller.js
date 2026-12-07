@@ -1,7 +1,7 @@
 (function (global) {
   "use strict";
 
-  class KaiSalahDialogController {
+  class SaadDialogController {
     constructor(app) {
       this.app = app;
       this.openState = false;
@@ -21,7 +21,7 @@
         this.previousSoftkeys = this.app.softkeys.get();
       }
       this.openState = true;
-      if (this.elTitle) this.elTitle.innerText = title || "KaiSalah";
+      if (this.elTitle) this.elTitle.innerText = title || "Saad";
       if (this.elMessage) this.elMessage.innerText = message;
       this.elBackdrop.hidden = false;
       this.app.softkeys.set("", "OK", "");
@@ -55,5 +55,5 @@
     }
   }
 
-  global.KaiSalahDialogController = KaiSalahDialogController;
+  global.SaadDialogController = SaadDialogController;
 })(window);

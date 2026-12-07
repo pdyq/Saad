@@ -1,27 +1,27 @@
 (function (global) {
   "use strict";
 
-  class KaiSalahApp {
+  class SaadApp {
     constructor() {
       this.currentScreen = "";
       this.dateOffset = 0;
-      this.storage = global.KaiSalahStorage;
-      this.alarmScheduler = global.KaiSalahAlarmScheduler;
+      this.storage = global.SaadStorage;
+      this.alarmScheduler = global.SaadAlarmScheduler;
 
       this.screens = {
         main: document.getElementById("main-screen"),
         settings: document.getElementById("settings-screen")
       };
 
-      this.softkeys = new global.KaiSalahSoftkeys();
-      this.dialog = new global.KaiSalahDialogController(this);
-      this.prayerView = new global.KaiSalahPrayerView(this);
-      this.settings = new global.KaiSalahSettingsController(this);
+      this.softkeys = new global.SaadSoftkeys();
+      this.dialog = new global.SaadDialogController(this);
+      this.prayerView = new global.SaadPrayerView(this);
+      this.settings = new global.SaadSettingsController(this);
     }
 
     init() {
-      global.KaiSalahServiceWorker.ensureSystemMessageSubscriptions();
-      global.KaiSalahServiceWorker.requestNotificationPermission();
+      global.SaadServiceWorker.ensureSystemMessageSubscriptions();
+      global.SaadServiceWorker.requestNotificationPermission();
 
       this.settings.hydrate();
       this.prayerView.startLiveRefresh();
@@ -59,8 +59,8 @@
     loadData(forceRefresh) {
       this.softkeys.setLeft(this.dateOffset !== 0 ? "Today" : "");
 
-      const targetDate = global.KaiSalahTime.getTargetDateObj(this.dateOffset);
-      const dateKey = global.KaiSalahTime.formatDateKey(targetDate);
+      const targetDate = global.SaadTime.getTargetDateObj(this.dateOffset);
+      const dateKey = global.SaadTime.formatDateKey(targetDate);
       const cache = this.storage.getCachedSchedule();
 
       if (!forceRefresh && cache[dateKey]) {
@@ -75,7 +75,7 @@
       const school = this.storage.getAsrSchool();
       const address = this.storage.getAddress();
 
-      global.KaiSalahApi.fetchMonthlyCache(address, method, school)
+      global.SaadApi.fetchMonthlyCache(address, method, school)
         .then((newCache) => {
           if (newCache[dateKey]) {
             this.prayerView.render(newCache[dateKey], this.dateOffset);
@@ -160,13 +160,13 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     try {
-      const app = new KaiSalahApp();
-      global.kaiSalahApp = app;
+      const app = new SaadApp();
+      global.saadApp = app;
       app.init();
     } catch (err) {
-      console.error("[KaiSalah] Launch failed:", err);
+      console.error("[Saad] Launch failed:", err);
     }
   });
 
-  global.KaiSalahApp = KaiSalahApp;
+  global.SaadApp = SaadApp;
 })(window);

@@ -2,7 +2,7 @@
   "use strict";
 
   const CACHE_KEY = "prayerCache";
-  const DB_NAME = "KaiSalahDB";
+  const DB_NAME = "SaadDB";
   const DB_VERSION = 1;
   const STORE_NAME = "state";
 
@@ -23,7 +23,7 @@
     }
   }
 
-  const KaiSalahStorage = {
+  const SaadStorage = {
     getCalcMethod() {
       return read("calcMethod", "2");
     },
@@ -104,5 +104,5 @@
     }
   };
 
-  global.KaiSalahStorage = KaiSalahStorage;
+  global.SaadStorage = SaadStorage;
 })(window);

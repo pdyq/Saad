@@ -18,7 +18,7 @@ self.addEventListener("activate", (event) => {
 function readIndexedDBState() {
   return new Promise((resolve) => {
     if (!("indexedDB" in self)) return resolve({});
-    const req = indexedDB.open("KaiSalahDB", 1);
+    const req = indexedDB.open("SaadDB", 1);
     req.onerror = () => resolve({});
     req.onsuccess = (e) => {
       const db = e.target.result;
@@ -118,7 +118,7 @@ self.addEventListener("systemmessage", (event) => {
             .showNotification(`${prayerName} ${prayerTime}`.trim(), {
               body: `It is time for ${prayerName}`,
               icon: "/icons/icon-112.png",
-              tag: "kaisalah-prayer",
+              tag: "saad-prayer",
               data: { url: alarmUrl }
             })
             .catch(() => {})

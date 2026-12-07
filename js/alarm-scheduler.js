@@ -6,12 +6,12 @@
   }
 
   function findNextAlarm(cache) {
-    const prayers = global.KaiSalahPrayerState.ALARM_PRAYERS;
+    const prayers = global.SaadPrayerState.ALARM_PRAYERS;
     const now = Date.now() + 2000;
 
     for (let dayOffset = 0; dayOffset <= 7; dayOffset++) {
-      const d = global.KaiSalahTime.getTargetDateObj(dayOffset);
-      const key = global.KaiSalahTime.formatDateKey(d);
+      const d = global.SaadTime.getTargetDateObj(dayOffset);
+      const key = global.SaadTime.formatDateKey(d);
       const dayData = cache[key];
       if (!dayData || !dayData.timings) continue;
 
@@ -54,13 +54,13 @@
     const alarmManager = getAlarmManager();
     if (!alarmManager) return;
 
-    global.KaiSalahServiceWorker.ensureSystemMessageSubscriptions()
+    global.SaadServiceWorker.ensureSystemMessageSubscriptions()
       .then(() => alarmManager.getAll())
       .then((alarms) => {
         alarms.forEach((alarm) => alarmManager.remove(alarm.id));
 
-        if (!global.KaiSalahStorage.getNotifEnabled()) return;
-        return addNextAlarm(alarmManager, global.KaiSalahStorage.getCachedSchedule());
+        if (!global.SaadStorage.getNotifEnabled()) return;
+        return addNextAlarm(alarmManager, global.SaadStorage.getCachedSchedule());
       })
       .catch(() => {});
   }
@@ -69,7 +69,7 @@
     const alarmManager = getAlarmManager();
     if (!alarmManager) return;
 
-    const cache = global.KaiSalahStorage.getCachedSchedule();
+    const cache = global.SaadStorage.getCachedSchedule();
     return alarmManager.getAll()
       .then((alarms) => {
         alarms.forEach((alarm) => alarmManager.remove(alarm.id));
@@ -84,8 +84,8 @@
       return Promise.reject(new Error("Alarm Manager is not supported in this browser."));
     }
 
-    const cache = global.KaiSalahStorage.getCachedSchedule();
-    const todayKey = global.KaiSalahTime.formatDateKey(new Date());
+    const cache = global.SaadStorage.getCachedSchedule();
+    const todayKey = global.SaadTime.formatDateKey(new Date());
     const fajrTime =
       (cache[todayKey] && cache[todayKey].timings && cache[todayKey].timings.Fajr) ||
       "05:30";
@@ -111,7 +111,7 @@
       });
   }
 
-  global.KaiSalahAlarmScheduler = {
+  global.SaadAlarmScheduler = {
     syncPrayerAlarm,
     scheduleNextAlarm,
     setTestAlarm

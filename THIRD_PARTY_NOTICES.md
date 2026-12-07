@@ -1,18 +1,18 @@
 # Third-party notices
 
-> **Project disclosure:** KaiSalah is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
+> **Project disclosure:** Saad is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
 
-KaiSalah is an independent prayer-times app. The MIT license in `LICENSE` applies to the app source only. The following materials remain subject to their own terms and licenses.
+Saad is an independent prayer-times app. The MIT license in `LICENSE` applies to the app source only. The following materials remain subject to their own terms and licenses.
 
 ## Prayer data
 
 - AlAdhan API: `https://aladhan.com/prayer-times-api` and `https://api.aladhan.com`
-- Prayer times are requested at runtime for the user's location and chosen calculation method. No prayer-time dataset is bundled or relicensed by KaiSalah.
+- Prayer times are requested at runtime for the user's location and chosen calculation method. No prayer-time dataset is bundled or relicensed by Saad.
 
 ## Adhan audio
 
 - `assets/adhan.mp3` is bundled with the app.
-- The recording's source, attribution, and redistribution terms are not declared in this repository. The audio is not relicensed by KaiSalah's MIT license.
+- The recording's source, attribution, and redistribution terms are not declared in this repository. The audio is not relicensed by Saad's MIT license.
 - Verify the recording's source and permissions before redistributing a modified package or publishing the app publicly.
 
 ## UI kit

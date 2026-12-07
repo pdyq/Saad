@@ -44,7 +44,7 @@
     }
   }
 
-  const KaiSalahTheme = {
+  const SaadTheme = {
     THEMES,
     ACCENTS,
 
@@ -87,10 +87,10 @@
     }
   };
 
-  global.KaiSalahTheme = KaiSalahTheme;
-  KaiSalahTheme.loadAndApply();
+  global.SaadTheme = SaadTheme;
+  SaadTheme.loadAndApply();
 
   if (!document.body) {
-    document.addEventListener("DOMContentLoaded", () => KaiSalahTheme.loadAndApply());
+    document.addEventListener("DOMContentLoaded", () => SaadTheme.loadAndApply());
   }
 })(window);

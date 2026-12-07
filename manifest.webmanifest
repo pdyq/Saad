@@ -1,6 +1,6 @@
 {
-  "name": "KaiSalah",
-  "short_name": "KaiSalah",
+  "name": "Saad",
+  "short_name": "Saad",
   "description": "Prayer times for KaiOS 3.1",
   "start_url": "/index.html",
   "display": "standalone",
@@ -20,18 +20,18 @@
     }
   ],
   "b2g_features": {
-    "origin": "kaisalah",
+    "origin": "saad",
     "version": "1.1.2",
     "default_locale": "en-US",
     "locales": {
       "en-US": {
-        "name": "KaiSalah",
+        "name": "Saad",
         "subtitle": "Prayer Times",
         "description": "Prayer times for KaiOS 3.1"
       }
     },
     "developer": {
-      "name": "KaiSalah",
+      "name": "Saad",
       "url": "https://github.com/pdyq/KaiSalah"
     },
     "permissions": {
