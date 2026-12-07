@@ -4,6 +4,17 @@
 
 Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache, automatic prayer alarms, and optional adhan playback.
 
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/prayer-times.png" width="240" alt="Prayer times for Makkah" /><br /><sub>Prayer times</sub></td>
+    <td align="center"><img src="docs/screenshots/options.png" width="240" alt="Options with Makkah location" /><br /><sub>Options</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/accent-color.png" width="240" alt="Accent color picker" /><br /><sub>Accent color</sub></td>
+    <td align="center"><img src="docs/screenshots/prayer-alert.png" width="240" alt="Prayer alert" /><br /><sub>Prayer alert</sub></td>
+  </tr>
+</table>
+
 > **Ethical disclosure:** Saad is completely vibe-coded with AI assistance. Review the source, behavior, and third-party licensing before relying on it for production or religious use.
 
 ## Features
