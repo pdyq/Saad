@@ -1,6 +1,6 @@
 # Saad
 
-<img src="icons/logo.png" width="128" height="128" alt="Saad logo">
+<img src="icons/Saad.svg" width="128" height="128" alt="Saad logo">
 
 Prayer times for KaiOS 3.1, with a native QVGA interface, offline schedule cache, automatic prayer alarms, and optional adhan playback.
 
@@ -77,13 +77,17 @@ This project is not affiliated with KaiOS Technologies or AlAdhan.
 
 ## Design assets
 
-Launcher icons are generated from the supplied flat master PNG at `icons/logo.png`:
+Launcher icons are generated from the supplied vector master at `icons/Saad.svg` — a 1024×1024 canvas with a transparent background, flat 2D shapes, and solid fills:
 
 ```sh
 python3 scripts/generate_icons.py
 ```
 
-Outputs `icons/icon-56.png` and `icons/icon-112.png`. The 56×56 and 112×112 sizes follow the KaiOS launcher icon guide: flat 2D, solid fills, no gradients or textures, with the artwork kept inside the launcher safe area. See [`scripts/README.md`](scripts/README.md) for dependencies and platform notes.
+The generator rasterises the SVG at 1024×1024 into `icons/icon-1024.png`, then downsamples that master with Pillow LANCZOS to the launcher sizes the app ships:
+
+- `icons/icon-56.png` — 56×56 KaiOS baseline icon (bundled)
+- `icons/icon-112.png` — 112×112 KaiOS large icon (bundled)
+- `icons/icon-1024.png` — 1024×1024 PNG master for documentation and store art (not bundled)
 
 ## Development
 
