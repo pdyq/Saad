@@ -79,7 +79,7 @@ Outputs `icons/icon-56.png` and `icons/icon-112.png`. The 56×56 and 112×112 si
 The UI kit is a git submodule pinned to `pdyq-kaios-ui` v1.1.0. Clone with submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/pdyq/KaiSalah.git Saad
+git clone --recurse-submodules https://github.com/pdyq/Saad.git Saad
 cd Saad
 python3 -m http.server 8000
 ```
